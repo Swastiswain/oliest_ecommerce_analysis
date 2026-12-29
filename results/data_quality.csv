@@ -1,0 +1,10 @@
+check_name,value
+orders,99441
+distinct order ids,99441
+customer ids (one per order),99441
+real customers (unique ids),96096
+orders with no items,775
+delivered orders with no delivery date,8
+orders with more than one review,547
+products with no category,610
+delivered orders in analysis window,96203

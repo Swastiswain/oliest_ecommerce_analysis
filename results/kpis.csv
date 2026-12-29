@@ -1,0 +1,2 @@
+orders,customers,revenue_brl,avg_order_value_brl,median_order_value_brl,avg_items_per_order,late_pct,avg_review
+96203,93096,15376431.0,159.83,105.28,1.14,6.8,4.16
