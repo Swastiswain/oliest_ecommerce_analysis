@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: olist-marketplace-dashboard
+    runtime: static
+    buildCommand: python3 build_site.py
+    staticPublishPath: ./dist

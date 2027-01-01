@@ -30,3 +30,13 @@ def test_server():
 def test_views():
     subprocess.run(["node", "tests/views.cjs"], cwd=ROOT, check=True,
                    input=json.dumps(dashboard_data()), text=True)
+
+
+def test_static_site(tmp_path):
+    from build_site import build_site
+
+    build_site(tmp_path)
+    assert {p.name for p in tmp_path.iterdir()} == {
+        "index.html", "style.css", "app.js", "data.json"
+    }
+    assert json.loads((tmp_path / "data.json").read_text()) == dashboard_data()
