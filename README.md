@@ -1,6 +1,6 @@
 # Olist E-commerce Analysis (SQL)
 
-Business analysis of 96,203 delivered orders from Olist, a Brazilian online marketplace, from January 2017 to August 2018. Every number comes from SQL queries run with DuckDB. Results are shown in an interactive Streamlit dashboard.
+Business analysis of 96,203 delivered orders from Olist, a Brazilian online marketplace, from January 2017 to August 2018. Every number comes from SQL queries run with DuckDB. Results are shown in an interactive HTML, CSS and JavaScript dashboard.
 
 **Main finding:** late delivery is the biggest controllable problem. Only 6.8% of orders arrive late, but those orders are **3.5 to 8.6 times as likely** to get a 1 or 2 star review. Just 5% of sellers account for 59% of all late orders.
 
@@ -58,14 +58,17 @@ SQL used: joins, CTEs, `GROUP BY` with `HAVING`, `CASE`, window functions (`SUM(
 
 ## Run it yourself
 
+Run `python app.py` from the project folder and open http://127.0.0.1:8501. The dashboard uses the included CSVs and only needs Python 3.
+
+To rebuild the data and run the checks, use these commands.
+
 ```
 git clone <this repo>
 cd olist-ecommerce-analysis
 python -m pip install -r requirements.txt
 python scripts/download_data.py     # about 120 MB
 python scripts/run_analysis.py      # builds the database, writes results/ and images/
-python -m pytest -q                 # 5 data checks
-python -m streamlit run app.py      # opens the dashboard
+python -m pytest -q                 # data and dashboard checks
 ```
 
 ## Project structure
@@ -76,7 +79,8 @@ scripts/    download, run all queries, draw charts
 results/    one CSV per query (used by the dashboard)
 images/     charts for this README
 tests/      data checks
-app.py      Streamlit dashboard
+app.py      Local HTTP server and JSON endpoint
+web/        Dashboard HTML, CSS and JavaScript
 ```
 
 ## Limitations
